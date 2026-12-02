@@ -79,7 +79,7 @@ const Navbar = () => {
     { name: 'Home', href: '/' },
     { name: vehiclesDropdown.name, href: '#', isDropdown: true, dropdownData: vehiclesDropdown },
     // { name: servicesDropdown.name, href: '#', isDropdown: true, dropdownData: servicesDropdown },
-    { name: 'About', href: '/about' },
+    { name: 'Aboutt', href: '/about' },
     { name: 'Contact', href: '/contact' },
   ];
 
