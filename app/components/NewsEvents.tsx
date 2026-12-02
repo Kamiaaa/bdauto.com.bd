@@ -29,14 +29,13 @@ const DEFAULT_ITEMS: NewsEventItem[] = [
   {
     id: "1",
     type: "news",
-    title: "Purple Telecom Expands High-Speed Fiber Backbone Across Dhaka",
-    slug: "purple-telecom-expands-fiber-dhaka",
+    title: "এ মাসেই উৎপাদনে যাচ্ছে দেশের প্রথম বৈদ্যুতিক গাড়ির কারখানা",
+    slug: "https://dailynayadiganta.com/post/other/1074377",
     excerpt:
-      "New infrastructure rollout improves network redundancy, bandwidth availability, and ultra-low latency connection options across commercial hubs.",
+      "চট্টগ্রামের মিরসরাইয়ে অবস্থিত জাতীয় বিশেষ অর্থনৈতিক অঞ্চলে (এনএসইজেড) চলতি ডিসেম্বর মাসের শেষ দিকে বৈদ্যুতিক গাড়ি উৎপাদনে যাচ্ছে বাংলাদেশ অটো ইন্ডাস্ট্রিজ। কারখানার অবকাঠামো ও যন্ত্রপাতি স্থাপনসহ প্রায় সব প্রস্তুতি সম্পন্ন হয়েছে।",
     date: "Dec 01, 2026",
     readTime: "4 min read",
-    image:
-      "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?q=80&w=1000&auto=format&fit=crop",
+    image: "/img/news-01.webp",
   },
   {
     id: "2",
@@ -89,6 +88,19 @@ function normalizeType(rawType: string): "news" | "event" | "other" {
   if (cleaned === "news" || cleaned === "article") return "news";
   if (cleaned === "event" || cleaned === "events") return "event";
   return "other";
+}
+
+function getItemHref(itemKind: "news" | "event", slug: string): {
+  href: string;
+  isExternal: boolean;
+} {
+  const trimmed = slug.trim();
+  const isExternal = /^https?:\/\//i.test(trimmed);
+  if (isExternal) {
+    return { href: trimmed, isExternal: true };
+  }
+  const cleanSlug = trimmed.replace(/^\/+/, "");
+  return { href: `/${itemKind}s/${cleanSlug}`, isExternal: false };
 }
 
 export default function NewsEvents({
@@ -154,6 +166,8 @@ export default function NewsEvents({
           <div className="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {filteredItems.map((item) => {
               const itemKind = normalizeType(item.type) === "event" ? "event" : "news";
+              const { href, isExternal } = getItemHref(itemKind, item.slug);
+
               return (
                 <article
                   key={item.id}
@@ -185,37 +199,30 @@ export default function NewsEvents({
                   <div className="flex flex-1 flex-col justify-between p-6">
                     <div>
                       <div className="flex items-center gap-4 text-xs font-medium text-slate-400">
-                        <span>{item.date}</span>
-                        {item.readTime && <span>• {item.readTime}</span>}
-                        {item.time && <span>• {item.time}</span>}
+                        
                       </div>
 
                       <h3 className="mt-3 text-xl font-semibold leading-snug text-slate-100 transition-colors group-hover:text-cyan-400">
-                        <Link href={`/${itemKind}s/${item.slug}`}>
-                          <span className="absolute inset-0" aria-hidden="true" />
-                          {item.title}
-                        </Link>
+                        {isExternal ? (
+                          <a
+                            href={href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            <span className="absolute inset-0" aria-hidden="true" />
+                            {item.title}
+                          </a>
+                        ) : (
+                          <Link href={href}>
+                            <span className="absolute inset-0" aria-hidden="true" />
+                            {item.title}
+                          </Link>
+                        )}
                       </h3>
 
                       <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-slate-400">
                         {item.excerpt}
                       </p>
-                    </div>
-
-                    <div className="mt-6 flex items-center justify-between border-t border-slate-800/80 pt-4">
-                      {item.location ? (
-                        <span className="text-xs text-slate-400">{item.location}</span>
-                      ) : (
-                        <span className="text-xs font-medium text-cyan-400 group-hover:underline">
-                          Read Article →
-                        </span>
-                      )}
-
-                      {itemKind === "event" && (
-                        <span className="text-xs font-medium text-cyan-400 group-hover:underline">
-                          Register Now →
-                        </span>
-                      )}
                     </div>
                   </div>
                 </article>
