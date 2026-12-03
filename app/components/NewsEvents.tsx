@@ -40,40 +40,40 @@ const DEFAULT_ITEMS: NewsEventItem[] = [
   {
     id: "2",
     type: "event",
-    title: "Next-Gen Telecommunications & Cloud Infrastructure Summit 2026",
-    slug: "telecom-cloud-summit-2026",
+    title: "Bangladesh Auto Industries Ltd. Showcases Electric Vehicles and Green Energy Solutions at BCFCC",
+    slug: "https://bdauto.com.bd/news-events",
     excerpt:
-      "Join industry leaders and interconnect experts to discuss the future of carrier billing, enterprise networks, and automated routing.",
+      "",
     date: "Dec 18, 2026",
     time: "10:00 AM - 04:30 PM",
     location: "Gulshan-1, Dhaka",
     image:
-      "https://images.unsplash.com/photo-1511578314322-379afb476865?q=80&w=1000&auto=format&fit=crop",
+      "/img/events-01.png",
   },
   {
     id: "3",
     type: "news",
-    title: "Optimizing Enterprise Interconnection & Switch Billing Protocols",
-    slug: "optimizing-interconnection-switch-billing",
+    title: "দেশে বৈদ্যুতিক গাড়ি তৈরি হবে ডিসেম্বরে",
+    slug: "https://www.prothomalo.com/business/industry/vm989e2rmq",
     excerpt:
       "Best practices for Call Detail Record (CDR) reconciliation, partner settlement transparency, and automated dispute resolution workflows.",
     date: "Nov 24, 2026",
     readTime: "6 min read",
     image:
-      "https://images.unsplash.com/photo-1551836022-d5d88e9218df?q=80&w=1000&auto=format&fit=crop",
+      "/img/news-02.png",
   },
   {
     id: "4",
     type: "event",
-    title: "Workshop: Building Scalable Next.js & Microservices Architecture",
-    slug: "workshop-nextjs-microservices",
+    title: "Bangladesh Auto Industries Ltd. Showcases Electric Vehicles and Green Energy Solutions at BCFCC",
+    slug: "https://bdauto.com.bd/news-events",
     excerpt:
-      "A hands-on technical session on modern App Router patterns, TypeScript type safety, and real-time backend API integration.",
+      "",
     date: "Jan 12, 2027",
     time: "02:00 PM - 06:00 PM",
     location: "Uttara, Dhaka",
     image:
-      "https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=1000&auto=format&fit=crop",
+      "/img/events-03.png",
   },
 ];
 
