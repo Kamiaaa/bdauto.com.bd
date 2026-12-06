@@ -99,6 +99,18 @@ const DEFAULT_ITEMS: NewsEventItem[] = [
     image:
       "/img/news-06.jpg",
   },
+  {
+    id: "7",
+    type: "news",
+    title: "Bangladesh's first electric vehicle plant set to begin production by mid-December",
+    slug: "https://www.thedailystar.net/business/economy/news/countrys-first-ev-plant-eyes-december-production-4336151",
+    excerpt:
+      "",
+    date: "Nov 24, 2026",
+    readTime: "6 min read",
+    image:
+      "/img/news-07.jpg",
+  },
 ];
 
 const TABS: { key: "all" | "news" | "event"; label: string }[] = [
