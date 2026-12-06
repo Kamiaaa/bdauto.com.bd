@@ -56,7 +56,7 @@ const DEFAULT_ITEMS: NewsEventItem[] = [
     title: "দেশে বৈদ্যুতিক গাড়ি তৈরি হবে ডিসেম্বরে",
     slug: "https://www.prothomalo.com/business/industry/vm989e2rmq",
     excerpt:
-      "Best practices for Call Detail Record (CDR) reconciliation, partner settlement transparency, and automated dispute resolution workflows.",
+      "চট্টগ্রামের মিরসরাইয়ে জাতীয় বিশেষ অর্থনৈতিক অঞ্চলে বাংলাদেশ অটো ইন্ডাস্ট্রিজের কারখানায় বৈদ্যুতিক গাড়ি তৈরির জন্য বসানো হয়েছে যন্ত্রপাতি।",
     date: "Nov 24, 2026",
     readTime: "6 min read",
     image:
@@ -74,6 +74,30 @@ const DEFAULT_ITEMS: NewsEventItem[] = [
     location: "Uttara, Dhaka",
     image:
       "/img/events-03.png",
+  },
+  {
+    id: "5",
+    type: "news",
+    title: "বছরে ১৫ হাজার বৈদ্যুতিক গাড়ি তৈরির প্রস্তুতি, উৎপাদনে যাচ্ছে অটো ইন্ডাস্ট্রিজ",
+    slug: "https://www.ajkerpatrika.com/bangladesh/chattogram/ajp0ntynh0lj4",
+    excerpt:
+      "",
+    date: "Nov 24, 2026",
+    readTime: "6 min read",
+    image:
+      "/img/news-05.jpg",
+  },
+  {
+    id: "6",
+    type: "news",
+    title: "বছরে তৈরি হবে ১৫ হাজার বৈদ্যুতিক গাড়ি",
+    slug: "https://www.kalerkantho.com/feature/profit-loss/2026/12/06/1777116",
+    excerpt:
+      "",
+    date: "Nov 24, 2026",
+    readTime: "6 min read",
+    image:
+      "/img/news-06.jpg",
   },
 ];
 
