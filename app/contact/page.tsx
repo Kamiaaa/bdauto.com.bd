@@ -1,5 +1,5 @@
-// components/ContactPage.tsx
 'use client';
+import Image from 'next/image';
 import { motion, Variants } from 'framer-motion';
 import { 
   FaEnvelope, 
@@ -13,6 +13,36 @@ import {
   FaGlobe
 } from 'react-icons/fa';
 import { FiUser, FiMail, FiPhone, FiMessageSquare } from 'react-icons/fi';
+
+// Reusable Hero Section Component
+function HeroSection({ title, description }: { title: string; description: string }) {
+  return (
+    <div className="relative h-[40vh] min-h-65 w-full overflow-hidden">
+      {/* Background Image */}
+      <div className="absolute inset-0 z-0">
+        <Image
+          src="/img/slide-03.jpg"
+          alt="BD Auto Contact"
+          fill
+          className="object-cover"
+          priority
+        />
+        {/* Dark Overlay */}
+        <div className="absolute inset-0 bg-black/60" />
+      </div>
+
+      {/* Content */}
+      <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-4">
+        <h1 className="text-2xl tracking-tight font-alges text-gray-50 sm:text-3xl md:text-5xl mb-4">
+          {title}
+        </h1>
+        <p className="text-lg md:text-xl text-gray-200 max-w-2xl mx-auto">
+          {description}
+        </p>
+      </div>
+    </div>
+  );
+}
 
 const ContactPage = () => {
   const contactInfo = [
@@ -74,15 +104,6 @@ const ContactPage = () => {
     }
   };
 
-  const heroVariants: Variants = {
-    hidden: { opacity: 0, scale: 0.95 },
-    visible: {
-      opacity: 1,
-      scale: 1,
-      transition: { duration: 0.8, ease: "easeOut" }
-    }
-  };
-
   return (
     <motion.div 
       className="min-h-screen bg-linear-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800"
@@ -90,54 +111,11 @@ const ContactPage = () => {
       animate={{ opacity: 1 }}
       transition={{ duration: 0.5 }}
     >
-      {/* Hero Section */}
-      <motion.div 
-        className="relative bg-gray-900 overflow-hidden"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.6 }}
-      >
-        <motion.div 
-          className="absolute inset-0 z-0"
-          initial={{ scale: 1.1 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: 1.5, ease: "easeOut" }}
-        >
-          <img
-            className="w-full h-full object-cover opacity-40"
-            src="/img/slide-01.jpg"
-            alt="Modern office background"
-          />
-          <div className="absolute inset-0 bg-linear-to-r from-slate-600 to-slate-500 mix-blend-multiply" />
-        </motion.div>
-
-        <div className="relative z-10 py-24 sm:py-32 lg:py-40 px-4 sm:px-6 lg:px-8">
-          <motion.div 
-            className="text-center max-w-3xl mx-auto"
-            variants={heroVariants}
-            initial="hidden"
-            animate="visible"
-          >
-            <motion.h1 
-              className="text-4xl font-source font-semibold text-white sm:text-5xl lg:text-6xl mb-6"
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.2, duration: 0.6 }}
-            >
-              Get In Touch
-            </motion.h1>
-            <motion.p 
-              className="text-xl text-slate-100 max-w-2xl mx-auto leading-relaxed"
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.4, duration: 0.6 }}
-            >
-              Ready to start your next project? We'd love to hear from you. 
-              Visit our office or reach out through any of the channels below.
-            </motion.p>
-          </motion.div>
-        </div>
-      </motion.div>
+      {/* Hero Section Component Insertion */}
+      <HeroSection 
+        title="Get In Touch" 
+        description="Ready to start your next project? We'd love to hear from you. Visit our office or reach out through any of the channels below." 
+      />
 
       {/* Main Content */}
       <motion.div 
@@ -150,9 +128,7 @@ const ContactPage = () => {
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {/* Contact Information */}
-            <motion.div 
-              variants={itemVariants}
-            >
+            <motion.div variants={itemVariants}>
               <motion.div 
                 className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl p-8 h-full transition-colors duration-300"
                 whileHover={{ y: -5, transition: { duration: 0.3 } }}
@@ -229,9 +205,7 @@ const ContactPage = () => {
             </motion.div>
 
             {/* Google Map */}
-            <motion.div 
-              variants={itemVariants}
-            >
+            <motion.div variants={itemVariants}>
               <motion.div 
                 className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl p-8 transition-colors duration-300 h-full"
                 whileHover={{ y: -5, transition: { duration: 0.3 } }}
@@ -265,7 +239,7 @@ const ContactPage = () => {
                     title="Office Location Map"
                   />
                   
-                  {/* Overlay Gradient for better visual */}
+                  {/* Overlay Gradient */}
                   <div className="absolute inset-0 pointer-events-none bg-linear-to-t from-black/20 via-transparent to-transparent" />
                 </motion.div>
 
@@ -291,7 +265,7 @@ const ContactPage = () => {
                       >
                         Get Directions
                         <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                         </svg>
                       </a>
                     </div>
