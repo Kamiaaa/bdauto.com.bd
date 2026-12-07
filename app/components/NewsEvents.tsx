@@ -124,7 +124,7 @@ const DEFAULT_ITEMS: NewsEventItem[] = [
       "/img/news-07.png",
   },
   {
-    id: "8",
+    id: "9",
     type: "news",
     title: "দেশের প্রথম ইভি গাড়ি কারখানায় চলতি সপ্তাহে পরীক্ষামূলক উৎপাদন শুরু",
     slug: "https://www.bssnews.net/bangla/trade/367355",
