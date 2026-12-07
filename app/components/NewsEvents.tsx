@@ -111,6 +111,30 @@ const DEFAULT_ITEMS: NewsEventItem[] = [
     image:
       "/img/news-07.jpg",
   },
+  {
+    id: "8",
+    type: "news",
+    title: "Bangladesh's 1st EV plant to begin trial production this week",
+    slug: "https://thefinancialexpress.com.bd/trade/countrys-first-ev-plant-to-begin-trial-production-this-week",
+    excerpt:
+      "",
+    date: "Nov 24, 2026",
+    readTime: "6 min read",
+    image:
+      "/img/news-07.png",
+  },
+  {
+    id: "8",
+    type: "news",
+    title: "দেশের প্রথম ইভি গাড়ি কারখানায় চলতি সপ্তাহে পরীক্ষামূলক উৎপাদন শুরু",
+    slug: "https://www.bssnews.net/bangla/trade/367355",
+    excerpt:
+      "",
+    date: "Nov 24, 2026",
+    readTime: "6 min read",
+    image:
+      "/img/news-05.jpg",
+  },
 ];
 
 const TABS: { key: "all" | "news" | "event"; label: string }[] = [
